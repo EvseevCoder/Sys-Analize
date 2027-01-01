@@ -1,0 +1,73 @@
+{
+  "type": "object",
+  "required": [
+    "type",
+    "eventId",
+    "schemaVersion",
+    "orderId",
+    "correlationId",
+    "causationId",
+    "occurredAt",
+    "publishedAt",
+    "payload"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "OrderCreated"
+      ]
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "enum": [
+        1
+      ]
+    },
+    "orderId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "sku",
+        "qty"
+      ],
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 1
+        },
+        "qty": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

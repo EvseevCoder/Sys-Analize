@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "decisions.js"
+}
+}
+node "Сервер decisions" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "decisions.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

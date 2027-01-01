@@ -1,0 +1,14 @@
+@startuml
+participant "Покупатель" as U
+participant "Магазин" as S
+participant "Склад" as P
+autonumber
+U -> S : Оформить заказ
+S -> P : Проверить остаток
+P --> S : Решение
+alt Есть резерв
+S --> U : Сохранить резерв
+else Нет товара
+S --> U : Сообщить дефицит
+end
+@enduml

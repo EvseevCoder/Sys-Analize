@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "payments.js"
+}
+}
+node "Сервер payments" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "payments.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

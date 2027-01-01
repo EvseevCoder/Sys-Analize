@@ -1,0 +1,28 @@
+{
+  "asyncapi": "3.0.0",
+  "info": {
+    "title": "Сервис",
+    "version": "1.0.0"
+  },
+  "channels": {
+    "channelId": {
+      "address": "channel.name",
+      "messages": {
+        "event": {
+          "payload": {
+            "type": "object",
+            "properties": {}
+          }
+        }
+      }
+    }
+  },
+  "operations": {
+    "publish": {
+      "action": "send",
+      "channel": {
+        "$ref": "#/channels/channelId"
+      }
+    }
+  }
+}

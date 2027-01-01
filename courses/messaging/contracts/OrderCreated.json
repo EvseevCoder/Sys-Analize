@@ -1,0 +1,14 @@
+{
+  "type": "OrderCreated",
+  "eventId": "E1",
+  "schemaVersion": 1,
+  "orderId": "O1",
+  "correlationId": "C1",
+  "causationId": "cmd-create-O1",
+  "occurredAt": "2026-10-10T10:00:00Z",
+  "publishedAt": "2026-10-10T10:00:01Z",
+  "payload": {
+    "sku": "SKU7",
+    "qty": 1
+  }
+}

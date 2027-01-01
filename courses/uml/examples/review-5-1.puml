@@ -1,0 +1,11 @@
+@startuml
+actor "Плательщик" as U
+actor "Банк" as P
+rectangle "Сервис" {
+usecase "Оплатить счёт" as G
+usecase "Запросить платёж" as V
+}
+U -- G
+P -- V
+V ..> G : <<include>>
+@enduml

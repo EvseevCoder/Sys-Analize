@@ -1,0 +1,14 @@
+@startuml
+participant "Заявитель" as U
+participant "Сервис" as S
+participant "Служба рисков" as P
+autonumber
+U -> S : Получить решение
+S -> P : Оценить заявку
+P --> S : Решение
+alt Есть согласие
+S --> U : Передать итог
+else Получен отказ
+S --> U : Закрыть отказом
+end
+@enduml

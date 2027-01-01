@@ -1,0 +1,14 @@
+@startuml
+participant "Посетитель" as U
+participant "Сервис" as S
+participant "Служба кодов" as P
+autonumber
+U -> S : Создать профиль
+S -> P : Проверить код
+P --> S : Решение
+alt Код принят
+S --> U : Открыть профиль
+else Лимит исчерпан
+S --> U : Ограничить вход
+end
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+participant "Пользователь" as U
+participant "Сервис" as S
+participant "Служба входа" as P
+autonumber
+U -> S : Войти в кабинет
+S -> P : Проверить данные
+P --> S : Решение
+alt Доступ разрешён
+S --> U : Открыть кабинет
+else Доступ запрещён
+S --> U : Показать отказ
+end
+@enduml

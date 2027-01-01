@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "tokens.js"
+}
+}
+node "Сервер tokens" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "tokens.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

@@ -1,0 +1,11 @@
+@startuml
+class "Заявка" as A {
++id : Integer
++state : String
+}
+class "Заключение" as B {
++id : Integer
++ownerId : Integer
+}
+A "1" -- "0..*" B
+@enduml

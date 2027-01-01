@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+component "Гость" as C0
+component "Сервис" as C1
+component "Календарь" as C2
+C0 ..> C1 : Забронировать зал
+C1 ..> C2 : Проверить ключ
+@enduml

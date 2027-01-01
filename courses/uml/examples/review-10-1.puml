@@ -1,0 +1,11 @@
+@startuml
+actor "Заявитель" as U
+actor "Служба рисков" as P
+rectangle "Сервис" {
+usecase "Получить решение" as G
+usecase "Оценить заявку" as V
+}
+U -- G
+P -- V
+V ..> G : <<include>>
+@enduml

@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+component "Приложение" as C0
+component "Сервис" as C1
+component "Сервер доступа" as C2
+C0 ..> C1 : Обновить токен
+C1 ..> C2 : Проверить право
+@enduml

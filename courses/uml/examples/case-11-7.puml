@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "trips.js"
+}
+}
+node "Сервер trips" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "trips.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

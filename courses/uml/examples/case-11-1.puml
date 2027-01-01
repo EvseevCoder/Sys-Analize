@@ -1,0 +1,11 @@
+@startuml
+actor "Менеджер" as U
+actor "Отель" as P
+rectangle "Сервис" {
+usecase "Отменить поездку" as G
+usecase "Отменить бронь" as V
+}
+U -- G
+P -- V
+G ..> V : <<include>>
+@enduml

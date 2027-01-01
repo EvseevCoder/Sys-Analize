@@ -1,0 +1,16 @@
+@startuml
+participant "Диспетчер" as U
+participant "Сервис" as S
+participant "Перевозчик" as P
+autonumber
+U -> S : Назначить доставку
+S -> P : Уточнить маршрут
+P --> S : Принято
+S --> U : Номер
+P ->> S : Решение по номеру
+alt Маршрут принят
+S ->> U : Назначить рейс
+else Вне зоны
+S ->> U : Искать замену
+end
+@enduml

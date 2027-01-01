@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+component "Диспетчер" as C0
+component "Сервис" as C1
+component "Перевозчик" as C2
+C0 ..> C1 : Назначить доставку
+C1 ..> C2 : Уточнить маршрут
+@enduml

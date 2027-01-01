@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "required": [
+    "type",
+    "eventId",
+    "schemaVersion",
+    "orderId",
+    "correlationId",
+    "causationId",
+    "occurredAt",
+    "publishedAt",
+    "payload"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "minLength": 1,
+      "enum": [
+        "PaymentFailed"
+      ]
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "enum": [
+        1
+      ]
+    },
+    "orderId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "publishedAt": {
+      "type": "string",
+      "minLength": 1,
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "required": [
+        "paymentId",
+        "amountMinor",
+        "currency",
+        "reason"
+      ],
+      "properties": {
+        "paymentId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "amountMinor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "enum": [
+            "RUB"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

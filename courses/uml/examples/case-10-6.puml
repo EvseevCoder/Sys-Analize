@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+component "Заявитель" as C0
+component "Сервис" as C1
+component "Служба рисков" as C2
+C0 ..> C1 : Получить решение
+C1 ..> C2 : Оценить заявку
+@enduml

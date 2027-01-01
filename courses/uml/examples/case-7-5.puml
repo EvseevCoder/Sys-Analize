@@ -1,0 +1,11 @@
+@startuml
+class "Доставка" as A {
++id : Integer
++state : String
+}
+class "Место" as B {
++id : Integer
++ownerId : Integer
+}
+A "1" -- "1..*" B
+@enduml

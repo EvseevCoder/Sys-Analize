@@ -1,0 +1,14 @@
+@startuml
+participant "Менеджер" as U
+participant "Сервис" as S
+participant "Отель" as P
+autonumber
+U -> S : Отменить поездку
+S -> P : Отменить бронь
+P --> S : Решение
+alt Бронь снята
+S --> U : Подтвердить отмену
+else Не снята
+S --> U : Запросить разбор
+end
+@enduml

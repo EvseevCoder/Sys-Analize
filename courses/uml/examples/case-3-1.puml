@@ -1,0 +1,11 @@
+@startuml
+actor "Приложение" as U
+actor "Сервер доступа" as P
+rectangle "Сервис" {
+usecase "Обновить токен" as G
+usecase "Проверить право" as V
+}
+U -- G
+P -- V
+G ..> V : <<include>>
+@enduml

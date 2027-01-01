@@ -1,0 +1,16 @@
+{
+  "type": "PaymentFailed",
+  "eventId": "E8",
+  "schemaVersion": 1,
+  "orderId": "O2",
+  "correlationId": "C2",
+  "causationId": "cmd-P2",
+  "occurredAt": "2026-10-10T10:07:00Z",
+  "publishedAt": "2026-10-10T10:07:01Z",
+  "payload": {
+    "paymentId": "P2",
+    "amountMinor": 12900,
+    "currency": "RUB",
+    "reason": "DECLINED"
+  }
+}

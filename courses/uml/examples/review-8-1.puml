@@ -1,0 +1,11 @@
+@startuml
+actor "Издатель" as U
+actor "Обработчик" as P
+rectangle "Сервис событий" {
+usecase "Передать событие" as G
+usecase "Обработать событие" as V
+}
+U -- G
+P -- V
+V ..> G : <<include>>
+@enduml

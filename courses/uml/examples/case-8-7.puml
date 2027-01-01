@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "events.js"
+}
+}
+node "Сервер events" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "events.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "profiles.js"
+}
+}
+node "Сервер profiles" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "profiles.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

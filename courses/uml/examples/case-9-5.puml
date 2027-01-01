@@ -1,0 +1,11 @@
+@startuml
+class "Бронь" as A {
++id : Integer
++state : String
+}
+class "Обращение" as B {
++id : Integer
++ownerId : Integer
+}
+A "1" -- "1..*" B
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "rooms.js"
+}
+}
+node "Сервер rooms" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "rooms.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

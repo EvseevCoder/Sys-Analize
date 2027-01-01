@@ -1,0 +1,15 @@
+{
+  "type": "InventoryReserved",
+  "eventId": "E2",
+  "schemaVersion": 1,
+  "orderId": "O1",
+  "correlationId": "C1",
+  "causationId": "E1",
+  "occurredAt": "2026-10-10T10:01:00Z",
+  "publishedAt": "2026-10-10T10:01:01Z",
+  "payload": {
+    "reservationId": "R1",
+    "sku": "SKU7",
+    "qty": 1
+  }
+}

@@ -1,0 +1,14 @@
+@startuml
+participant "Плательщик" as U
+participant "Сервис" as S
+participant "Банк" as P
+autonumber
+U -> S : Оплатить счёт
+S -> P : Запросить платёж
+P --> S : Решение
+alt Списано
+S --> U : Выдать чек
+else Отказ банка
+S --> U : Сообщить отказ
+end
+@enduml

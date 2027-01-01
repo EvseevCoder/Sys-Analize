@@ -1,0 +1,14 @@
+@startuml
+participant "Приложение" as U
+participant "Сервис" as S
+participant "Сервер доступа" as P
+autonumber
+U -> S : Обновить токен
+S -> P : Проверить право
+P --> S : Решение
+alt Разрешено
+S --> U : Заменить токен
+else Отозвано
+S --> U : Потребовать вход
+end
+@enduml

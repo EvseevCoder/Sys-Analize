@@ -1,0 +1,11 @@
+@startuml
+actor "Посетитель" as U
+actor "Служба кодов" as P
+rectangle "Сервис" {
+usecase "Создать профиль" as G
+usecase "Проверить код" as V
+}
+U -- G
+P -- V
+G ..> V : <<include>>
+@enduml

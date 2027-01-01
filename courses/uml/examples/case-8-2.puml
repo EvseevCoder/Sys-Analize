@@ -1,0 +1,14 @@
+@startuml
+participant "Издатель" as U
+participant "Kafka" as S
+participant "Обработчик" as P
+autonumber
+U ->> S : Передать событие
+P -> S : Запрос данных
+S --> P : Запись
+alt Формат известен
+P ->> S : После эффекта: позиция
+else Ошибка схемы
+P ->> S : После изоляции: позиция
+end
+@enduml

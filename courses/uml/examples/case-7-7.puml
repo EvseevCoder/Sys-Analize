@@ -1,0 +1,13 @@
+@startuml
+node "Устройство" as N0 {
+node "Браузер" <<executionEnvironment>> {
+artifact "delivery.js"
+}
+}
+node "Сервер delivery" as N1 {
+node "runtime" <<executionEnvironment>> {
+artifact "delivery.jar"
+}
+}
+N0 -- N1 : HTTPS
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+participant "Гость" as U
+participant "Сервис" as S
+participant "Календарь" as P
+autonumber
+U -> S : Забронировать зал
+loop повтор с тем же ключом
+S -> P : Проверить ключ
+P --> S : Итог по ключу
+end
+alt Место закреплено
+S --> U : Вернуть номер
+else Слот занят
+S --> U : Вернуть конфликт
+end
+@enduml

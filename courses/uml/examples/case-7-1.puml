@@ -1,0 +1,11 @@
+@startuml
+actor "Диспетчер" as U
+actor "Перевозчик" as P
+rectangle "Сервис" {
+usecase "Назначить доставку" as G
+usecase "Уточнить маршрут" as V
+}
+U -- G
+P -- V
+G ..> V : <<include>>
+@enduml

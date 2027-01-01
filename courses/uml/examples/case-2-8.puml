@@ -1,0 +1,11 @@
+@startuml
+object "item42 : Сеанс" as A {
+id = 42
+state = Запрошен
+}
+object "part7 : Проверка" as B {
+id = 7
+ownerId = 42
+}
+A -- B
+@enduml

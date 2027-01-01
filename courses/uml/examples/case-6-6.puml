@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+component "Оператор" as C0
+component "Сервис" as C1
+component "Банк" as C2
+C0 ..> C1 : Вернуть деньги
+C1 ..> C2 : Проверить перевод
+@enduml

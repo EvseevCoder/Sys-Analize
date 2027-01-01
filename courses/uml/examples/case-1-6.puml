@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+component "Покупатель" as C0
+component "Магазин" as C1
+component "Склад" as C2
+C0 ..> C1 : Оформить заказ
+C1 ..> C2 : Проверить остаток
+@enduml

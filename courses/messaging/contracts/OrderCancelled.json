@@ -1,0 +1,13 @@
+{
+  "type": "OrderCancelled",
+  "eventId": "E6",
+  "schemaVersion": 1,
+  "orderId": "O1",
+  "correlationId": "C1",
+  "causationId": "cmd-cancel-O1",
+  "occurredAt": "2026-10-10T10:05:00Z",
+  "publishedAt": "2026-10-10T10:05:01Z",
+  "payload": {
+    "reason": "CUSTOMER_REQUEST"
+  }
+}

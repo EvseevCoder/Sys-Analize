@@ -1,0 +1,14 @@
+@startuml
+participant "Оператор" as U
+participant "Сервис" as S
+participant "Банк" as P
+autonumber
+U -> S : Вернуть деньги
+S -> P : Проверить перевод
+P --> S : Решение
+alt Исполнено
+S --> U : Закрыть долг
+else Расхождение
+S --> U : Открыть сверку
+end
+@enduml

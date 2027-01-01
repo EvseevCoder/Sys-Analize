@@ -1,0 +1,8 @@
+@startuml
+left to right direction
+component "Издатель" as C0
+component "Сервис событий" as C1
+component "Обработчик" as C2
+C0 ..> C1 : Передать событие
+C1 ..> C2 : Обработать событие
+@enduml
