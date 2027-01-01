@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: OrderFlow v1 — учебный API
+  version: 1.0.0
+paths:
+  /v1/orders/{id}/cancellations:
+    post:
+      summary: Принять запрос полной отмены PAID
+      description: Владелец заказа; до передачи. Повтор того же ключа и тела возвращает прежний 202; другое тело — 409.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: {type: string, minLength: 1, maxLength: 128}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: {type: string, enum: [CHANGED_MIND, OTHER]}
+              additionalProperties: false
+            example: {reason: CHANGED_MIND}
+      responses:
+        '202':
+          description: Принято; возврат ещё не завершён
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [operationId, status]
+                properties:
+                  operationId: {type: string}
+                  status: {type: string, enum: [CANCEL_PENDING]}
+              example: {operationId: op-1, status: CANCEL_PENDING}
+        '400': {$ref: '#/components/responses/Error'}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '409':
+          description: ORDER_SHIPPED, INVALID_STATUS или IDEMPOTENCY_CONFLICT
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+              example: {code: ORDER_SHIPPED, requestId: r-9}
+        '503': {$ref: '#/components/responses/Error'}
+  /v1/orders/{id}:
+    get:
+      summary: Получить статус собственного заказа
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Заказ
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status]
+                properties:
+                  id: {type: integer}
+                  status: {type: string, enum: [NEW, PAID, SHIPPED, CANCEL_PENDING, CANCELLED, CANCEL_FAILED]}
+              example: {id: 1, status: CANCEL_PENDING}
+        '401': {$ref: '#/components/responses/Error'}
+        '404': {$ref: '#/components/responses/Error'}
+        '503': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+  schemas:
+    Error:
+      type: object
+      required: [code, requestId]
+      properties:
+        code: {type: string}
+        requestId: {type: string}
+        message: {type: string}
+  responses:
+    Error:
+      description: Ошибка согласно HTTP коду
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}

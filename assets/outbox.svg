@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" role="img" aria-labelledby="t"><title id="t">Outbox и inbox: точки сбоя</title><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#326e66"/></marker></defs><rect width="900" height="420" fill="#f8fbfa"/><style>text{font-family:Segoe UI,Arial,sans-serif;fill:#173c37;font-size:15px}.title{font-size:21px;font-weight:bold}.small{font-size:12px}.warn{fill:#934f19}.box{fill:#dfefe9;stroke:#326e66;stroke-width:1.5}.tx{fill:#fff;stroke:#326e66;stroke-dasharray:6 4}.arrow{fill:none;stroke:#326e66;stroke-width:2;marker-end:url(#a)}</style>
+<text x="450" y="28" text-anchor="middle" class="title">Transactional outbox / inbox</text>
+<rect x="20" y="58" width="232" height="215" rx="8" class="tx"/><text x="136" y="82" text-anchor="middle">Order: одна транзакция</text>
+<rect x="45" y="105" width="180" height="55" rx="6" class="box"/><text x="135" y="127" text-anchor="middle">CANCEL_PENDING</text><text x="135" y="146" text-anchor="middle" class="small">operationId op-1</text>
+<rect x="45" y="180" width="180" height="55" rx="6" class="box"/><text x="135" y="202" text-anchor="middle">Outbox row</text><text x="135" y="221" text-anchor="middle" class="small">eventId e-1 (unsent)</text>
+<path d="M135 160V180" class="arrow"/><path d="M225 208H285" class="arrow"/>
+<rect x="285" y="180" width="102" height="55" rx="6" class="box"/><text x="336" y="213" text-anchor="middle">Relay</text>
+<path d="M387 208H450" class="arrow"/><text x="419" y="194" text-anchor="middle" class="small">publish</text>
+<rect x="450" y="180" width="110" height="55" rx="6" class="box"/><text x="505" y="213" text-anchor="middle">Kafka</text>
+<path d="M560 208H625" class="arrow"/><text x="590" y="194" text-anchor="middle" class="small">deliver</text>
+<rect x="625" y="58" width="254" height="215" rx="8" class="tx"/><text x="752" y="82" text-anchor="middle">Consumer: одна транзакция</text>
+<rect x="650" y="105" width="202" height="54" rx="6" class="box"/><text x="751" y="127" text-anchor="middle">Inbox UNIQUE(eventId)</text><text x="751" y="145" text-anchor="middle" class="small">e-1: обработан / replay no-op</text>
+<rect x="650" y="180" width="202" height="55" rx="6" class="box"/><text x="751" y="202" text-anchor="middle">Local effect</text><text x="751" y="221" text-anchor="middle" class="small">durable op / state transition</text>
+<path d="M752 159V180" class="arrow"/><path d="M751 235V292H505V235" class="arrow"/><text x="630" y="311" text-anchor="middle" class="small">commit offset / ack после DB commit</text>
+<text x="136" y="256" text-anchor="middle" class="small">COMMIT обеих записей</text><text x="752" y="256" text-anchor="middle" class="small">COMMIT inbox + effect</text>
+<text x="450" y="345" text-anchor="middle" class="warn">Сбой после publish, до mark sent → повтор публикации (тот же eventId)</text>
+<text x="450" y="370" text-anchor="middle" class="warn">Сбой после DB commit, до ack → повтор доставки, inbox предотвращает дубль эффекта</text><text x="450" y="398" text-anchor="middle" class="small">Внешний денежный эффект требует своего operationId, provider key и сверки; локальная DB не откатывает HTTP.</text></svg>

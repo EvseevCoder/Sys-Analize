@@ -1,0 +1,10 @@
+source,target,type,required,conversion,invalid,owner
+Order.id,CancelRequested.orderId,integer,yes,positive,DLQ,Order
+Order.operationId,CancelRequested.operationId,string,yes,identity,DLQ,Order
+Order.totalMinor,CancelRequested.amountMinor,integer,yes,minor units; validate against Payment,manual review,Payment
+Payment.orderId,RefundSucceeded.orderId,integer,yes,identity,DLQ,Payment
+Payment.operationId,RefundSucceeded.operationId,string,yes,identity,manual review,Payment
+Payment.eventId,RefundSucceeded.eventId,string,yes,unique event,DLQ,Payment
+Payment.amountMinor,RefundSucceeded.amountMinor,integer,yes,minor units,manual review,Payment
+Payment.currency,RefundSucceeded.currency,string,yes,RUB,DLQ,Payment
+Payment.version,RefundSucceeded.aggregateVersion,integer,yes,positive monotonic per operation,reconcile,Payment

@@ -1,0 +1,11 @@
+id,requirement,given,when,then
+AC-01 / TC-01,FR-01,PAID owner before transfer,POST valid key,202 CANCEL_PENDING one operation and outbox
+AC-02 / TC-02,BRULE-01,SHIPPED owner,POST valid key,409 ORDER_SHIPPED unchanged no outbox
+AC-03 / TC-03,FR-04,existing key same body,retry POST,same 202 operationId no new effect
+AC-04 / TC-04,FR-03,CANCEL_PENDING,RefundSucceeded twice,one CANCELLED transition
+AC-05 / TC-05,FR-03,CANCEL_PENDING,Payment timeout,pending reconcile alert if over threshold
+AC-06 / TC-06,BRULE-01,other owner,POST,404 no changes
+AC-07 / TC-07,FR-02,authenticated owner GET,read order,current status
+AC-08 / TC-08,BRULE-01,PAID concurrent transfer and cancel,both attempt,one atomic transition wins other rejected
+AC-09 / TC-09,NFR-01,50 rps 2KB 30 min,load test,p95 POST ≤500ms excluding agreed 4xx
+AC-10 / TC-10,FR-03,CANCEL_PENDING,definitive RefundFailed,CANCEL_FAILED no automatic duplicate

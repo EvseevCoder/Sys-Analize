@@ -1,0 +1,8 @@
+id,point,observed,durable_state,recovery,idempotency,owner,check
+F1,client POST timeout after Order commit,unknown to client,CANCEL_PENDING plus outbox,retry same key or GET,same scoped key,Order,one opId
+F2,relay crash before publish,pending,outbox unsent,relay resumes,same eventId,Order,one business effect
+F3,relay crash after publish before sent mark,possible duplicate,outbox unsent,replay same event,same eventId inbox,Payment,duplicate safe
+F4,provider refund timeout,unknown result,Payment operation pending,query by opId or same provider key,stable opId,Payment,no double refund
+F5,consumer crash after DB before ack,redelivery,inbox and state committed,retry handler,inbox unique,Order,no second transition
+F6,invalid event schema,not processed,DLQ record,owner triage and replay after repair,original identity,Integration,alert and reconciliation
+F7,late Processing after Success,stale,CANCELLED,ignore verified stale or reconcile,source version guard,Order,no state regression

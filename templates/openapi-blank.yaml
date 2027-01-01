@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info:
+  title: "[название]"
+  version: 0.1.0
+paths:
+  /v1/resources/{id}:
+    get:
+      summary: "[назначение]"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: integer}
+      responses:
+        '200':
+          description: "[результат]"
+          content:
+            application/json:
+              schema: {type: object}
+        '404':
+          description: "[ошибка]"
+# Добавьте security, схемы, примеры, ограничения, семантику ошибок,
+# версионирование, paging, idempotency и правила доступа по необходимости.

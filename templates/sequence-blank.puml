@@ -1,0 +1,13 @@
+@startuml
+actor Client
+participant System
+participant Dependency
+Client -> System: [request]
+alt [success condition]
+ System -> Dependency: [request]
+ Dependency --> System: [response]
+ System --> Client: [result]
+else [failure condition]
+ System --> Client: [error]
+end
+@enduml

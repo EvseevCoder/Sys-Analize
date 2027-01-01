@@ -1,0 +1,35 @@
+@startuml
+actor Client
+participant Order
+database OrderDB
+participant Relay
+queue Kafka
+participant Payment
+Client -> Order: POST cancellation (key, reason)
+alt allowed & new
+  Order -> OrderDB: transaction: pending + operation + outbox
+  OrderDB --> Order: commit
+  Order --> Client: 202 opId, CANCEL_PENDING
+  Relay -> OrderDB: read outbox
+  Relay ->> Kafka: CancelRequested
+  Kafka ->> Payment: CancelRequested
+  alt confirmed success
+    Payment ->> Kafka: RefundSucceeded
+    Kafka ->> Order: result
+    Order -> OrderDB: tx inbox + CANCELLED
+  else definitive failure
+    Payment ->> Kafka: RefundFailed
+    Kafka ->> Order: result
+    Order -> OrderDB: tx inbox + CANCEL_FAILED
+  else timeout / unknown
+    Order -> Payment: reconcile by operationId
+    note right of Order: pending until verified
+  end
+else prior same key
+  Order --> Client: saved 202
+else not permitted
+  Order --> Client: 404 or 409
+end
+Client -> Order: GET order
+Order --> Client: current status
+@enduml

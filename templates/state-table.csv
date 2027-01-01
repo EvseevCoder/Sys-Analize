@@ -1,0 +1,8 @@
+id,entity,from,event,guard,to,effect,rejected_or_duplicate,test
+ST-01,Order,NEW,PaymentSucceeded,confirmed matching operation,PAID,store fact,duplicate event no change,TC-PAY
+ST-02,Order,PAID,CancelRequested,owner and before transfer and expected version,CANCEL_PENDING,create cancellation and outbox,409 conflict or saved 202,TC-01/03/08
+ST-03,Order,PAID,TransferRequested,expected version and no cancellation,SHIPPED,authorize transfer,409 loser,TC-08
+ST-04,Order,CANCEL_PENDING,RefundSucceeded,matching op and verified version,CANCELLED,inbox and transition,duplicate no effect,TC-04
+ST-05,Order,CANCEL_PENDING,RefundFailed,definitive and matching op,CANCEL_FAILED,inbox and state,duplicate no effect,TC-10
+ST-06,Order,CANCEL_PENDING,RefundTimeout,unknown outcome,CANCEL_PENDING,reconcile status,never infer final failure,TC-05
+ST-07,Order,SHIPPED,CancelRequested,not allowed,SHIPPED,no effect,409 ORDER_SHIPPED,TC-02
